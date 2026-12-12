@@ -1,0 +1,5 @@
+salida/
+*.class
+.idea/
+*.iml
+.vscode/

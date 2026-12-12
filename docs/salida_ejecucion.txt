@@ -1,0 +1,18 @@
+=== Notificación de solicitudes — Demostración Adapter ===
+
+--- 1. Cliente notifica por la interfaz objetivo (teléfono de 10 dígitos con guiones) ---
+Cliente llamó a NotificadorSolicitudes.notificar() para S-101
+
+--- 2. Solicitud urgente (la prioridad se traduce a 1) ---
+Cliente llamó a NotificadorSolicitudes.notificar() para S-102
+
+--- 3. Mensaje largo (el adaptador recorta a 60 caracteres) ---
+Cliente llamó a NotificadorSolicitudes.notificar() para S-103
+
+--- 4. Datos que llegaron al componente existente ---
+  SMS a +527715550142 | prioridad 3 | "[S-101] Su solicitud cambió a EN_REVISION"
+  SMS a +527715550199 | prioridad 1 | "[S-102] Su solicitud cambió a RESUELTA"
+  SMS a +527715550123 | prioridad 3 | "[S-103] Su solicitud cambió a EN_REVISION_POR_EL_AREA_JUR..."
+
+--- 5. Error de la pasarela traducido a excepción (teléfono inválido) ---
+Error controlado: La pasarela rechazó el envío (código 2: número de teléfono inválido)
